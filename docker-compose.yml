@@ -1,0 +1,11 @@
+services:
+  homeassistant:
+    container_name: ha-testbed
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./docker/ha-config:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "8123:8123"

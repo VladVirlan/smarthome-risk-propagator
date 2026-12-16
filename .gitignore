@@ -1,0 +1,37 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables & API tokens (HA_TOKEN, etc.)
+.env
+.env.*
+!.env.example
+
+# PyCharm / JetBrains IDE files
+.idea/
+*.iml
+
+# Home Assistant Docker runtime files (keep configuration.yaml tracked)
+docker/ha-config/*
+!docker/ha-config/configuration.yaml
+
+# Experiment traces & temporary logs (optional - remove if tracking sample traces)
+logs/
+*.log
+
+# OS files
+.DS_Store
+*~

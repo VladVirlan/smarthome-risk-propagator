@@ -1,0 +1,48 @@
+default_config:
+
+template:
+  - lock:
+      - name: "Front Door Lock"
+        unique_id: sim_front_door_lock
+        state: "{{ is_state('input_boolean.front_door_locked', 'on') }}"
+        lock:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.front_door_locked
+        unlock:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.front_door_locked
+
+  - alarm_control_panel:
+      - name: "Home Security Alarm"
+        unique_id: sim_home_alarm
+        state: "{{ states('input_select.alarm_state') }}"
+        arm_away:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.alarm_state
+            data:
+              option: "armed_away"
+        disarm:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.alarm_state
+            data:
+              option: "disarmed"
+
+input_boolean:
+  front_door_locked:
+    name: Front Door Lock State
+    initial: true
+  guest_mode:
+    name: Guest Access Mode
+    initial: false
+
+input_select:
+  alarm_state:
+    name: Alarm State
+    options:
+      - armed_away
+      - disarmed
+    initial: armed_away
